@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jogo da Sede do Cajuru 🎁</title>
+<meta property="og:title" content="Jogo da Sede do Cajuru 🎁">
+<meta property="og:description" content="Aguarde o mestre do jogo…">
+<meta name="theme-color" content="#ffd1e8">
+<link rel="stylesheet" href="css/tema.css">
+<style>
+  .boneca { min-height: 150px; }
+  .resultado { min-height: 3.2em; font-weight: 900; font-size: 20px; color: var(--destaque); }
+  .gameover-titulo { font-weight: 900; font-size: clamp(44px, 13vw, 72px); color: #6a4a8e; margin: 0; }
+  .vitoria-titulo { font-weight: 900; font-size: clamp(48px, 15vw, 84px); color: var(--rosa-forte); margin: 0; text-shadow: 0 4px 0 #fff; }
+  .rodape { font-weight: 900; color: var(--destaque); background: var(--creme); border-radius: 14px; padding: 10px 12px; margin-top: 12px; }
+  .dica { font-size: 14px; color: var(--tinta-suave); }
+</style>
+</head>
+<body>
+<main>
+  <section class="tela" id="carregando"><p class="subtitulo">Carregando…</p></section>
+
+  <section class="tela escondido" id="invalido">
+    <p class="titulo-grande">Ops! 🙈</p>
+    <div class="cartao"><p class="subtitulo">Link inválido. Fale com o Daniel.</p></div>
+  </section>
+
+  <section class="tela escondido" id="espera">
+    <p class="titulo-grande">Olá, <span class="nome"></span>!</p>
+    <div class="boneca"></div>
+    <div class="cartao">
+      <p class="subtitulo">Aguarde o mestre do jogo…</p>
+      <p class="dica">Deixe o celular com o volume ligado e toque na tela 🔊</p>
+    </div>
+  </section>
+
+  <section class="tela escondido" id="baus">
+    <p class="titulo-grande">Escolha seu destino</p>
+    <p class="subtitulo">Abra os 3 baús, um de cada vez, <span class="nome"></span>.</p>
+    <div class="baus">
+      <button class="bau" data-i="0">🎁</button>
+      <button class="bau" data-i="1">🎁</button>
+      <button class="bau" data-i="2">🎁</button>
+    </div>
+    <div class="cartao resultado texto-quebra" id="resultado">Toque no baú que está pulando 👆</div>
+  </section>
+
+  <section class="tela escondido" id="aguardando">
+    <div class="baus"><button class="bau bau--tremendo" disabled style="opacity:1">🎁</button></div>
+    <p class="titulo-grande">Abrindo…</p>
+    <p class="subtitulo">Hmm… esse baú está emperrado. Segura aí…</p>
+  </section>
+
+  <section class="tela escondido" id="gameover">
+    <p class="gameover-titulo">GAME OVER</p>
+    <div class="cartao">
+      <p class="subtitulo texto-quebra" id="mensagem"></p>
+      <p class="rodape">Prêmio de consolação: retire com o Daniel 🎁</p>
+    </div>
+    <p class="dica">Agora olhe para a TV 📺</p>
+  </section>
+
+  <section class="tela escondido" id="vitoria">
+    <p class="vitoria-titulo">VITÓRIA!</p>
+    <p class="titulo-grande">🏆</p>
+    <div class="boneca"></div>
+    <div class="cartao"><p class="subtitulo">Você venceu, <span class="nome"></span>! Olhe para a TV 📺</p></div>
+  </section>
+</main>
+<script type="module" src="js/jogar.js"></script>
+</body>
+</html>

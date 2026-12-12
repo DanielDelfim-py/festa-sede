@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/tema.css">
+<link rel="stylesheet" href="css/jornada.css">
+<style>
+  html, body { overflow: hidden; height: 100vh; background: var(--creme); }
+  .tv { position: fixed; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3vh; text-align: center; padding: 3vh 4vw; }
+  .tv h1 { margin: 0; font-weight: 900; font-size: 8vh; color: var(--destaque); }
+  .tv .sub { margin: 0; font-weight: 700; font-size: 3.4vh; color: var(--tinta-suave); }
+  .grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.2vh 2vw; width: 92vw; max-width: 160vh; }
+  .card { background: rgba(255,255,255,.55); border-radius: 3vh; padding: 2.2vh 1vw; font-weight: 900; font-size: 4vh; color: var(--tinta-suave); box-shadow: var(--sombra); transition: background .4s, opacity .6s, transform .4s; position: relative; }
+  .card.on { background: #fff; color: var(--tinta); }
+  .card.on::after { content: ""; position: absolute; top: 1.4vh; right: 1.4vh; width: 1.6vh; height: 1.6vh; border-radius: 50%; background: #3ccf7a; }
+  .card.fora { opacity: .28; text-decoration: line-through; transform: scale(.94); }
+  .card.fora::before { content: "💀 "; }
+  .card.caiu { animation: caiu .7s; }
+  @keyframes caiu { 0% { transform: scale(1.15) rotate(-4deg); background: #ffd6d6; } 100% { transform: scale(.94); } }
+  .contador { font-weight: 900; font-size: 6vh; color: var(--rosa-forte); }
+  .ultimo { position: fixed; top: 0; right: 0; bottom: 0; left: 0; display: grid; place-items: center; background: radial-gradient(circle, rgba(255,255,255,.2), rgba(74,42,62,.75)); z-index: 20; }
+  .ultimo .card { font-size: 10vh; padding: 5vh 6vw; animation: pulsar 1s ease-in-out infinite; background: #fff; color: var(--destaque); }
+  .ultimo .sub { color: #fff; margin-top: 4vh; font-size: 4vh; }
+  .vitoria-tv h1 { font-size: 14vh; color: var(--rosa-forte); text-shadow: 0 1vh 0 #fff; }
+  .botao-ok { font-size: 4vh; padding: 2vh 4vw; }
+  .codigo { font: inherit; font-weight: 900; font-size: 9vh; letter-spacing: .3em; text-align: center; width: 40vw; padding: 1vh 0; border: .6vh solid var(--rosa-forte); border-radius: 3vh; background: #fff; color: var(--destaque); }
+  .codigo.escondido { display: none; }
+  .carregando { position: fixed; bottom: 2vh; right: 2vw; font-size: 2vh; color: var(--tinta-suave); }
+</style>
+</head>
+<body>
+  <section class="tv" id="ativar">
+    <h1>📺 JOGO DO AMIGO SECRETO</h1>
+    <p class="sub">Pressione <b>OK</b> no controle (ou clique) para começar</p>
+    <input class="codigo escondido" id="codigo" type="tel" maxlength="6" autocomplete="off" aria-label="Código da TV">
+    <button class="botao botao-ok" id="ok">OK ▶</button>
+  </section>
+  <section class="tv escondido" id="espera">
+    <h1>Quem será que vence? 🎁</h1>
+    <p class="sub">Abram o link que vocês receberam e aguardem o mestre do jogo…</p>
+    <div class="grade"></div>
+  </section>
+  <section class="tv escondido" id="baus">
+    <h1>Abram os baús! 🎁</h1>
+    <div class="contador" id="restam"></div>
+    <div class="grade"></div>
+  </section>
+  <section class="ultimo escondido" id="ultimo">
+    <div><div class="card" id="ultimo-nome"></div><p class="sub">Só resta uma pessoa…</p></div>
+  </section>
+  <section class="tv vitoria-tv escondido" id="vitoria">
+    <h1>🏆 VITÓRIA!</h1>
+    <p class="sub" style="font-size:7vh;color:var(--destaque)" id="vitoria-nome"></p>
+  </section>
+  <div class="carregando" id="carregando">carregando fotos…</div>
+<script nomodule>
+  document.querySelector("#ativar .sub").innerHTML = "O navegador desta TV é antigo demais para o jogo. Use o notebook no cabo HDMI.";
+</script>
+<script type="module" src="js/tv.js"></script>
+</body>
+</html>

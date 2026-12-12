@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel do mestre</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/tema.css">
+<style>
+  body { background: var(--creme); }
+  .painel { max-width: 560px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .resumo { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { background: #fff; border-radius: 999px; padding: 6px 12px; font-weight: 900; box-shadow: var(--sombra); font-size: 14px; }
+  .acoes { display: grid; gap: 10px; }
+  .linha { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 16px; padding: 10px 12px; box-shadow: var(--sombra); }
+  .linha .nome { font-weight: 900; flex: 1; }
+  .linha .info { font-size: 13px; color: var(--tinta-suave); }
+  .linha.fora { opacity: .55; }
+  .linha.fora .nome { text-decoration: line-through; }
+  .mini { font: inherit; font-weight: 900; font-size: 13px; border: none; border-radius: 999px; padding: 8px 12px; background: var(--rosa); color: var(--destaque); }
+  .perigo { background: #fff; color: #a33; box-shadow: 0 5px 0 #f3c4c4; }
+  h1 { margin: 6px 0 0; color: var(--destaque); font-size: 26px; }
+</style>
+</head>
+<body>
+<div class="painel">
+  <h1>🎮 Painel do mestre</h1>
+  <div class="resumo">
+    <span class="chip" id="fase">Fase: …</span>
+    <span class="chip" id="online">Online: …</span>
+    <span class="chip" id="restam">Restam: …</span>
+  </div>
+  <div class="acoes">
+    <button class="botao" id="comecar">▶ COMEÇAR</button>
+    <button class="botao botao--secundario" id="jornada">📺 Iniciar jornada na TV (reserva)</button>
+  </div>
+  <div id="lista"></div>
+  <button class="botao perigo" id="reiniciar">↺ Reiniciar (ensaio)</button>
+  <p class="subtitulo" id="erro" style="color:#a33"></p>
+</div>
+<script type="module" src="js/mestre.js"></script>
+</body>
+</html>
