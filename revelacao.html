@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uma jornada especial 🏆</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Uma jornada especial 🏆">
+<meta property="og:description" content="Aperte play e assista com o som ligado 🔊">
+<link rel="stylesheet" href="css/tema.css">
+<link rel="stylesheet" href="css/jornada.css">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--creme); }
+  #inicio { position: fixed; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5vh; text-align: center; padding: 4vh 6vw; }
+  #inicio h1 { margin: 0; font-weight: 900; font-size: 7vh; color: var(--destaque); line-height: 1.1; }
+  #inicio p { margin: 0; font-weight: 700; font-size: 2.6vh; color: var(--tinta-suave); }
+  #assistir { font-size: 3.4vh; padding: 2vh 6vw; }
+  .girar { display: none; }
+  @media (orientation: portrait) { .girar { display: block; } }
+  #de-novo { position: fixed; bottom: 4vh; left: 50%; transform: translateX(-50%); z-index: 50; font-size: 2.6vh; }
+  .escondido { display: none !important; }
+</style>
+</head>
+<body>
+<main id="inicio">
+  <h1 id="titulo">Uma jornada especial 🏆</h1>
+  <p id="status">Carregando as fotos…</p>
+  <button class="botao" id="assistir" disabled>▶ Assistir</button>
+  <p>🔊 Ligue o som</p>
+  <p class="girar">📱↻ Vire o celular de lado para ver melhor</p>
+</main>
+<button class="botao botao--secundario escondido" id="de-novo">↻ Assistir de novo</button>
+<script type="module">
+  import { iniciarJornada } from "./js/jornada.js";
+  import { no, get } from "./js/banco.js";
+  import * as som from "./js/som.js";
+  import { comRetentativa } from "./js/util.js";
+
+  const j = new URLSearchParams(location.search).get("j");
+  const $ = (id) => document.getElementById(id);
+  let dados = null;
+
+  if (!j) {
+    $("status").textContent = "Link incompleto. Peça o link de novo para quem te enviou.";
+  } else {
+    comRetentativa(
+      async () => {
+        const d = (await get(no("j", j, "jornada"))).val();
+        if (!d) throw new Error("jornada não encontrada");
+        return d;
+      },
+      { max: 5 },
+    ).then((d) => {
+      dados = d;
+      $("titulo").textContent = "A jornada da " + d.nome + " 🏆";
+      $("status").textContent = "Tudo pronto!";
+      $("assistir").disabled = false;
+    }).catch(() => ($("status").textContent = "Não consegui carregar. Confira a internet e recarregue a página."));
+  }
+
+  $("assistir").onclick = async () => {
+    if (!dados) return;
+    const tela = document.documentElement;
+    try {
+      if (tela.requestFullscreen) await tela.requestFullscreen();
+      if (screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape");
+    } catch (e) {
+      // celular sem tela cheia ou sem girar automático: segue normal
+    }
+    await som.ativar();
+    $("inicio").remove();
+    await iniciarJornada(document.body, dados);
+    setTimeout(() => $("de-novo").classList.remove("escondido"), 6000);
+  };
+  $("de-novo").onclick = () => location.reload();
+</script>
+</body>
+</html>
